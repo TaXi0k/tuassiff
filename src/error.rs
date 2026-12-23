@@ -18,8 +18,18 @@ pub enum Error {
     InvalidPixels,
 }
 impl Error {
+    /// Returns the error code for this error in the form `e_<error_type>`.
+    ///
+    /// # Codes
+    /// - [`Error::Write`] → `"e_write"`
+    /// - [`Error::Read`] → `"e_read"`
+    /// - [`Error::Create`] → `"e_create"`
+    /// - [`Error::InvalidMagic`] → `"e_magic"`
+    /// - [`Error::InvalidHeader`] → `"e_header"`
+    /// - [`Error::UnexpectedEof`] → `"e_eof"`
+    /// - [`Error::InvalidPixels`] → `"e_pixels"`
     fn code(&self) -> &'static str {
-        match &self {
+        match self {
             Error::Write(_) => "e_write",
             Error::Read(_) => "e_read",
             Error::Create(_) => "e_create",
