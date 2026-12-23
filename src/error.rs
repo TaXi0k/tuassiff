@@ -17,6 +17,19 @@ pub enum Error {
     /// Count of pixels provided doesn't match expected from width and height.
     InvalidPixels,
 }
+impl Error {
+    fn code(&self) -> &'static str {
+        match &self {
+            Error::Write(_) => "e_write",
+            Error::Read(_) => "e_read",
+            Error::Create(_) => "e_create",
+            Error::InvalidMagic => "e_magic",
+            Error::InvalidHeader => "e_header",
+            Error::UnexpectedEof => "e_eof",
+            Error::InvalidPixels => "e_pixels",
+        }
+    }
+}
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {

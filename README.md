@@ -122,4 +122,4 @@ Additionally if you ever forget what's the syntax, you'll see exact same thing i
 
 # License
 
-This project is licensed under [**Creative Commons Attribution-NonCommercial 4.0 International**](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0).
+This project is licensed under [**Apache License Version 2.0**](https://www.apache.org/licenses/LICENSE-2.0).
