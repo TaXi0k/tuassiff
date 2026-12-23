@@ -28,7 +28,7 @@ impl Error {
     /// - [`Error::InvalidHeader`] → `"e_header"`
     /// - [`Error::UnexpectedEof`] → `"e_eof"`
     /// - [`Error::InvalidPixels`] → `"e_pixels"`
-    fn code(&self) -> &'static str {
+    pub fn code(&self) -> &'static str {
         match self {
             Error::Write(_) => "e_write",
             Error::Read(_) => "e_read",
